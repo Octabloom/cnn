@@ -1,13 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, Shield, X, MapPin, Sparkles } from "lucide-react";
+import { Phone, Mail, Shield, X, MapPin, Sparkles, ArrowRight } from "lucide-react";
 import { PROGRAM_INFO } from "@/data/programData";
 
 export function Footer() {
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+
+  const navLinks = [
+    { label: "About HELC", href: "/HELC" },
+    { label: "Curriculum", href: isHomePage ? "#curriculum" : "/#curriculum" },
+    { label: "How It Works", href: isHomePage ? "#how-it-works" : "/#how-it-works" },
+    { label: "Instructor", href: isHomePage ? "#instructor" : "/#instructor" },
+    { label: "Testimonial", href: isHomePage ? "#testimonial" : "/#testimonial" },
+    { label: "Why CSNN Toronto", href: isHomePage ? "#why-csnn" : "/#why-csnn" },
+    { label: "Register Now", href: isHomePage ? "#register" : "/#register" },
+  ];
 
   return (
     <footer className="bg-gradient-to-b from-[#071245] to-[#03091F] text-white pt-10 sm:pt-12 pb-24 lg:pb-14 border-t border-slate-700/80 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.15)] relative z-20">
@@ -16,8 +29,8 @@ export function Footer() {
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-8 sm:pb-10 border-b border-white/10">
           
-          {/* Brand & Mission (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
+          {/* Brand & Mission (4 cols) */}
+          <div className="lg:col-span-4 flex flex-col gap-4">
             {/* CSNN Toronto Brand Lockup */}
             <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none shrink-0 py-0.5 select-none">
               {/* CSNN Toronto Logo Badge */}
@@ -63,8 +76,27 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Program Overview (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col gap-3">
+          {/* Navigation Links (2 cols) */}
+          <div className="lg:col-span-2 flex flex-col gap-3">
+            <span className="text-xs font-black uppercase tracking-widest text-[#F6C915]">
+              Explore
+            </span>
+            <nav aria-label="Footer Navigation" className="flex flex-col gap-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="text-sm text-white/75 hover:text-[#F6C915] font-semibold transition-colors inline-flex items-center gap-1.5 group w-fit"
+                >
+                  <ArrowRight className="w-3 h-3 text-[#F6C915]/70 group-hover:translate-x-0.5 group-hover:text-[#F6C915] transition-all shrink-0" />
+                  <span>{link.label}</span>
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Program Overview (3 cols) */}
+          <div className="lg:col-span-3 flex flex-col gap-3">
             <span className="text-xs font-black uppercase tracking-widest text-[#F6C915] flex items-center gap-1.5">
               <Sparkles className="w-3 h-3" />
               This Program
