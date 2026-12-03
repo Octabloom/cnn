@@ -106,25 +106,23 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Program Overview Card (3 cols) */}
-          <div className="lg:col-span-3 flex flex-col">
-            <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 sm:p-5 flex flex-col gap-2.5 h-full">
-              <span className="text-xs font-black uppercase tracking-widest text-[#F6C915] flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3" />
-                This Program
+          {/* Program Overview (3 cols) */}
+          <div className="lg:col-span-3 flex flex-col gap-3.5">
+            <span className="text-xs font-black uppercase tracking-widest text-[#F6C915] flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3" />
+              This Program
+            </span>
+            <h4 className="text-base font-black text-white leading-snug">
+              {PROGRAM_INFO.programName}
+            </h4>
+            <p className="text-xs text-white/75 leading-relaxed font-normal">
+              With Rasha Abu Rabi, BSc., MSc., R.H.N. · 10 live online workshops · 21 hours interactive learning · Starting{" "}
+              <span className="text-[#F6C915] font-bold">{PROGRAM_INFO.startDate}</span>.
+            </p>
+            <div className="pt-1">
+              <span className="inline-block text-[11px] font-black px-3 py-1 rounded-full bg-white/10 text-[#FBECB0] border border-[#F6C915]/30 shadow-sm">
+                Approved by canfitpro for 4 CECs
               </span>
-              <h4 className="text-base font-black text-white leading-snug">
-                {PROGRAM_INFO.programName}
-              </h4>
-              <p className="text-xs text-white/70 leading-relaxed font-normal">
-                With Rasha Abu Rabi, BSc., MSc., R.H.N. · 10 live online workshops · 21 hours interactive learning · Starting{" "}
-                <span className="text-[#F6C915] font-bold">{PROGRAM_INFO.startDate}</span>.
-              </p>
-              <div className="pt-1 mt-auto">
-                <span className="inline-block text-[11px] font-black px-3 py-1 rounded-full bg-white/10 text-[#FBECB0] border border-[#F6C915]/30 shadow-sm">
-                  Approved by canfitpro for 4 CECs
-                </span>
-              </div>
             </div>
           </div>
 
