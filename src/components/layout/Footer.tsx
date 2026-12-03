@@ -19,18 +19,20 @@ export function Footer() {
     { label: "Instructor", href: isHomePage ? "#instructor" : "/#instructor" },
     { label: "Testimonial", href: isHomePage ? "#testimonial" : "/#testimonial" },
     { label: "Why CSNN Toronto", href: isHomePage ? "#why-csnn" : "/#why-csnn" },
-    { label: "Register Now", href: isHomePage ? "#register" : "/#register" },
   ];
 
   return (
-    <footer className="bg-gradient-to-b from-[#071245] to-[#03091F] text-white pt-10 sm:pt-12 pb-24 lg:pb-14 border-t border-slate-700/80 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.15)] relative z-20">
+    <footer className="bg-gradient-to-b from-[#071245] to-[#03091F] text-white pt-12 sm:pt-14 pb-24 lg:pb-12 border-t border-[#F6C915]/25 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.12)] relative z-20 overflow-hidden">
+      {/* Subtle Top Gold Accent Line */}
+      <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#F6C915]/60 to-transparent pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-8 sm:pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-10 border-b border-white/10">
           
-          {/* Brand & Mission (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col gap-4">
+          {/* Brand & Mission (3 cols) */}
+          <div className="lg:col-span-3 flex flex-col gap-4">
             {/* CSNN Toronto Brand Lockup */}
             <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none shrink-0 py-0.5 select-none">
               {/* CSNN Toronto Logo Badge */}
@@ -76,41 +78,53 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Navigation Links (2 cols) */}
-          <div className="lg:col-span-2 flex flex-col gap-3">
+          {/* Navigation Links in 2-Column Grid (3 cols) */}
+          <div className="lg:col-span-3 flex flex-col gap-3.5">
             <span className="text-xs font-black uppercase tracking-widest text-[#F6C915]">
-              Explore
+              Explore Program
             </span>
-            <nav aria-label="Footer Navigation" className="flex flex-col gap-2">
+            <nav aria-label="Footer Navigation" className="grid grid-cols-2 gap-x-4 gap-y-2.5">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="text-sm text-white/75 hover:text-[#F6C915] font-semibold transition-colors inline-flex items-center gap-1.5 group w-fit"
+                  className="text-[13px] text-white/80 hover:text-[#F6C915] font-semibold transition-colors inline-flex items-center gap-1.5 group w-fit"
                 >
                   <ArrowRight className="w-3 h-3 text-[#F6C915]/70 group-hover:translate-x-0.5 group-hover:text-[#F6C915] transition-all shrink-0" />
                   <span>{link.label}</span>
                 </Link>
               ))}
             </nav>
+            <div className="pt-1">
+              <Link
+                href={isHomePage ? "#register" : "/#register"}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6C915]/15 hover:bg-[#F6C915] text-[#F6C915] hover:text-[#071245] border border-[#F6C915]/40 text-xs font-black transition-all group"
+              >
+                <span>Register for {PROGRAM_INFO.startDate}</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            </div>
           </div>
 
-          {/* Program Overview (3 cols) */}
-          <div className="lg:col-span-3 flex flex-col gap-3">
-            <span className="text-xs font-black uppercase tracking-widest text-[#F6C915] flex items-center gap-1.5">
-              <Sparkles className="w-3 h-3" />
-              This Program
-            </span>
-            <h4 className="text-lg font-black text-white">
-              {PROGRAM_INFO.programName}
-            </h4>
-            <p className="text-xs text-white/70 leading-relaxed font-normal">
-              With Rasha Abu Rabi, BSc., MSc., R.H.N. · 10 live online workshops · 21 hours interactive learning · Starting {PROGRAM_INFO.startDate}.
-            </p>
-            <div className="pt-2">
-              <span className="inline-block text-[11px] font-black px-3 py-1 rounded-full bg-white/10 text-[#FBECB0] border border-[#F6C915]/30 shadow-sm">
-                Approved by canfitpro for 4 CECs
+          {/* Program Overview Card (3 cols) */}
+          <div className="lg:col-span-3 flex flex-col">
+            <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 sm:p-5 flex flex-col gap-2.5 h-full">
+              <span className="text-xs font-black uppercase tracking-widest text-[#F6C915] flex items-center gap-1.5">
+                <Sparkles className="w-3 h-3" />
+                This Program
               </span>
+              <h4 className="text-base font-black text-white leading-snug">
+                {PROGRAM_INFO.programName}
+              </h4>
+              <p className="text-xs text-white/70 leading-relaxed font-normal">
+                With Rasha Abu Rabi, BSc., MSc., R.H.N. · 10 live online workshops · 21 hours interactive learning · Starting{" "}
+                <span className="text-[#F6C915] font-bold">{PROGRAM_INFO.startDate}</span>.
+              </p>
+              <div className="pt-1 mt-auto">
+                <span className="inline-block text-[11px] font-black px-3 py-1 rounded-full bg-white/10 text-[#FBECB0] border border-[#F6C915]/30 shadow-sm">
+                  Approved by canfitpro for 4 CECs
+                </span>
+              </div>
             </div>
           </div>
 
