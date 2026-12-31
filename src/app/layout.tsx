@@ -18,9 +18,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toronto.csnn.ca"),
-  title: "Natural Nutrition Diploma Program (R.H.N.) | CSNN Toronto Campus",
+  title: "Healthy Eating and Lifestyle Certification | Octobloom powered by CSNN Toronto",
   description:
-    "Beyond Nutrition. Embrace a Whole-Body Approach. Explore CSNN Toronto's 18-course, 250-clinical-hour Natural Nutrition Diploma Program and earn your Registered Holistic Nutritionist (R.H.N.) designation.",
+    "Explore Octobloom’s Healthy Eating and Lifestyle Certification, powered by CSNN Toronto, to learn practical nutrition, healthy eating habits, and lifestyle strategies for better well-being.",
   keywords: [
     "Healthy Eating Certificate",
     "Octobloom",

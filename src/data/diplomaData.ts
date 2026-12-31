@@ -1,6 +1,27 @@
+export type CourseIconName =
+  | "apple"
+  | "utensils"
+  | "heartPulse"
+  | "clipboardList"
+  | "messageHeart"
+  | "activity"
+  | "brain"
+  | "sun"
+  | "briefcase"
+  | "dna"
+  | "stethoscope"
+  | "baby"
+  | "dumbbell"
+  | "hourglass"
+  | "sprout"
+  | "shieldAlert"
+  | "fileSearch"
+  | "leaf";
+
 export interface DiplomaCourse {
   title: string;
   description: string;
+  iconName: CourseIconName;
 }
 
 export interface DiplomaModule {
@@ -8,11 +29,14 @@ export interface DiplomaModule {
   number: string;
   title: string;
   subtitle: string;
+  bgImage: string;
+  bgPosition?: string;
   courses: DiplomaCourse[];
 }
 
 export interface CareerPathway {
   title: string;
+  image: string;
   iconName:
     | "briefcase"
     | "stethoscope"
@@ -75,24 +99,31 @@ export const DIPLOMA_MODULES: DiplomaModule[] = [
     number: "Module 1",
     title: "Foundations",
     subtitle: "Core nutrition, whole foods, body systems & assessment",
+    bgImage:
+      "https://images.unsplash.com/photo-1644704170910-a0cdf183649b?auto=format&fit=crop&w=1000&q=80",
+    bgPosition: "object-[center_45%]",
     courses: [
       {
         title: "Fundamentals of Nutrition 1",
         description: "Nutrients, hydration, digestion and inflammation.",
+        iconName: "apple",
       },
       {
         title: "Fundamentals of Nutrition 2",
         description:
           "Whole foods across life stages, common conditions and detoxification.",
+        iconName: "utensils",
       },
       {
         title: "Anatomy and Physiology",
         description:
           "The twelve body systems, the five senses and the microbiome.",
+        iconName: "heartPulse",
       },
       {
         title: "Nutritional Symptomatology",
         description: "Assessing imbalances and writing client case reports.",
+        iconName: "clipboardList",
       },
     ],
   },
@@ -101,26 +132,34 @@ export const DIPLOMA_MODULES: DiplomaModule[] = [
     number: "Module 2",
     title: "Understanding Wellness",
     subtitle: "Behaviour change, hormones, mind-spirit & private practice",
+    bgImage:
+      "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+    bgPosition: "object-[center_32%]",
     courses: [
       {
         title: "Motivational Interview Skills",
         description: "Supporting clients through behaviour change.",
+        iconName: "messageHeart",
       },
       {
         title: "Hormone Health",
         description: "Hormones, energy, mood and weight.",
+        iconName: "activity",
       },
       {
         title: "The Mind Connection",
         description: "Nutrition and mental health, including the gut-brain link.",
+        iconName: "brain",
       },
       {
         title: "The Spirit Connection",
         description: "Emotional and spiritual themes in physical health.",
+        iconName: "sun",
       },
       {
         title: "Fundamentals of Business",
         description: "Setting up and marketing a legal private practice.",
+        iconName: "briefcase",
       },
     ],
   },
@@ -129,27 +168,35 @@ export const DIPLOMA_MODULES: DiplomaModule[] = [
     number: "Module 3",
     title: "Exploring the Science",
     subtitle: "Biochemistry, pathology & lifecycle nutrition",
+    bgImage:
+      "https://images.unsplash.com/photo-1630959305606-3123a081dada?auto=format&fit=crop&w=1000&q=80",
+    bgPosition: "object-[center_38%]",
     courses: [
       {
         title: "Biochemistry and Epigenetics",
         description: "Body chemistry, metabolism and gene expression.",
+        iconName: "dna",
       },
       {
         title: "Nutrition and Pathology",
         description:
           "Common disorders, case histories and nutritional recommendations.",
+        iconName: "stethoscope",
       },
       {
         title: "Lifecycle Nutrition: Pediatric",
         description: "Pre-conception through school age.",
+        iconName: "baby",
       },
       {
         title: "Lifecycle Nutrition: Sports",
         description: "Fuelling, hydration, supplements and recovery.",
+        iconName: "dumbbell",
       },
       {
         title: "Lifecycle Nutrition: Aging",
         description: "Longevity and cognitive function.",
+        iconName: "hourglass",
       },
     ],
   },
@@ -158,43 +205,94 @@ export const DIPLOMA_MODULES: DiplomaModule[] = [
     number: "Module 4",
     title: "Integrating Health and Wellness",
     subtitle: "Sustainability, allergies, research & herbal medicine",
+    bgImage:
+      "https://images.unsplash.com/photo-1542738415-8f61c88d4f5c?auto=format&fit=crop&w=1000&q=80",
+    bgPosition: "object-[center_45%]",
     courses: [
       {
         title: "Eco-Nutrition",
         description: "Food production, soil health and sustainability.",
+        iconName: "sprout",
       },
       {
         title: "Allergies",
         description: "Causes of rising allergies and ways to reduce risk.",
+        iconName: "shieldAlert",
       },
       {
         title: "Nutritional Literature Research",
         description: "Finding, reading and explaining research.",
+        iconName: "fileSearch",
       },
       {
         title: "Practical Use of Herbs",
         description: "Culinary and medicinal herbs, teas and infusions.",
+        iconName: "leaf",
       },
     ],
   },
 ];
 
 export const DIPLOMA_CAREER_PATHWAYS: CareerPathway[] = [
-  { title: "Private, group and shared practices", iconName: "briefcase" },
+  {
+    title: "Private, group and shared practices",
+    iconName: "briefcase",
+    image:
+      "https://images.unsplash.com/photo-1585358682246-23acb1561f6b?auto=format&fit=crop&w=800&q=80",
+  },
   {
     title: "Naturopathic, chiropractic and massage clinics",
     iconName: "stethoscope",
+    image:
+      "https://images.unsplash.com/photo-1741522509438-a120c0bb5e88?auto=format&fit=crop&w=800&q=80",
   },
-  { title: "Therapeutic spas", iconName: "sparkles" },
-  { title: "Corporate wellness and speaking", iconName: "mic" },
-  { title: "Fitness centres and sports teams", iconName: "dumbbell" },
-  { title: "Teaching and workshops", iconName: "presentation" },
-  { title: "Writing and journalism", iconName: "pen" },
-  { title: "School lunch programs", iconName: "apple" },
-  { title: "Menu formulation", iconName: "utensils" },
+  {
+    title: "Therapeutic spas",
+    iconName: "sparkles",
+    image:
+      "https://images.unsplash.com/photo-1542738415-8f61c88d4f5c?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Corporate wellness and speaking",
+    iconName: "mic",
+    image:
+      "https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Fitness centres and sports teams",
+    iconName: "dumbbell",
+    image:
+      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Teaching and workshops",
+    iconName: "presentation",
+    image:
+      "https://images.unsplash.com/photo-1683624328172-88fb24625ec1?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Writing and journalism",
+    iconName: "pen",
+    image:
+      "https://images.unsplash.com/photo-1615785769556-3343e75b3968?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "School lunch programs",
+    iconName: "apple",
+    image:
+      "https://images.unsplash.com/photo-1569420067112-b57b4f024595?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Menu formulation",
+    iconName: "utensils",
+    image:
+      "https://images.unsplash.com/photo-1572715376701-98568319fd0b?auto=format&fit=crop&w=800&q=80",
+  },
   {
     title: "Farmers' markets, organic farming and food co-ops",
     iconName: "sprout",
+    image:
+      "https://images.unsplash.com/photo-1485637701894-09ad422f6de6?auto=format&fit=crop&w=800&q=80",
   },
 ];
 

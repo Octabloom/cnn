@@ -31,42 +31,69 @@ export function DiplomaWhyAndFaculty() {
   return (
     <>
       {/* ====================================================================
-          06. WHY CSNN TORONTO (Warm Cream / Gold Band + 6 Cards)
+          06. WHY CSNN TORONTO (Compact Cardless Layout with Background Image)
           ==================================================================== */}
       <section
         id="why-csnn"
         data-screen-label="06 Why CSNN Toronto"
-        className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#FFFDF5] via-[#FEF9C3]/35 to-[#FFFDF5] border-b border-slate-200/80 relative overflow-hidden"
+        className="py-10 sm:py-12 bg-[#071245] text-white border-b border-white/10 relative overflow-hidden"
       >
+        {/* Serene Wellness Background Image + Balanced Navy Overlay */}
+        <div className="absolute inset-0 z-0 pointer-events-none select-none">
+          <Image
+            src="/images/helc-meditation-bg.jpg"
+            alt="CSNN Toronto holistic wellness lifestyle background"
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-55"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071245]/82 via-[#09154C]/65 to-[#040A28]/78" />
+        </div>
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-2xl mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-[#B87503] text-[11px] sm:text-xs font-black tracking-widest uppercase mb-3 border border-[#F6C915]/50 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#F6C915]" />
-              <span>ESTABLISHED 1994</span>
+          {/* Balanced Editorial Header */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-white/20">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-[#F6C915]/45 text-[#F6C915] text-[11px] font-black tracking-widest uppercase mb-2 shadow-xs">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>ESTABLISHED 1994</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-black text-white tracking-[-0.03em] leading-tight drop-shadow-xs">
+                Why CSNN Toronto
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#071245] tracking-[-0.03em] leading-tight">
-              Why CSNN Toronto
-            </h2>
+
+            <p className="text-xs sm:text-sm text-white/90 font-medium max-w-md leading-relaxed drop-shadow-2xs">
+              Over three decades of holistic nutrition leadership—combining live
+              interactive education with flexible scheduling and lifelong alumni
+              support.
+            </p>
           </div>
 
-          {/* 6 Feature Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {DIPLOMA_WHY_CSNN.map((item) => {
+          {/* 6 Well-Proportioned Cardless Editorial Feature Blocks */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-10 gap-y-5 py-6">
+            {DIPLOMA_WHY_CSNN.map((item, idx) => {
               const Icon = whyIconMap[item.iconName];
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl sm:rounded-[24px] bg-white border border-slate-200/90 p-5 sm:p-6 shadow-[inset_0_2px_0_#FFFFFF,0_10px_25px_-10px_rgba(7,18,69,0.08)] hover:-translate-y-0.5 hover:border-[#F6C915] transition-all flex flex-col gap-2.5"
+                  className="group flex flex-col gap-2 pt-3 border-t border-white/25 hover:border-[#F6C915] transition-colors"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FEF9C3] border border-[#F6C915]/60 flex items-center justify-center text-[#B87503] shrink-0">
-                      <Icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-9 h-9 rounded-xl bg-[#F6C915]/15 backdrop-blur-sm border border-[#F6C915]/35 group-hover:bg-[#F6C915] group-hover:border-[#F6C915] flex items-center justify-center shrink-0 transition-colors text-[#F6C915] group-hover:text-[#071245]">
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <h3 className="text-base font-black text-white tracking-tight">
+                        {item.title}
+                      </h3>
                     </div>
-                    <h3 className="text-base sm:text-lg font-black text-[#071245]">
-                      {item.title}
-                    </h3>
+                    <span className="text-xs font-black text-white/45 group-hover:text-[#F6C915] transition-colors tabular-nums">
+                      0{idx + 1}
+                    </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+
+                  <p className="text-xs sm:text-[13px] text-white/90 font-medium leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -74,12 +101,14 @@ export function DiplomaWhyAndFaculty() {
             })}
           </div>
 
-          {/* Accreditation Bar */}
-          <div className="mt-8 sm:mt-10 rounded-2xl bg-white/90 border border-[#F6C915]/50 px-5 py-4 flex flex-col sm:flex-row items-center justify-center gap-2.5 text-center shadow-2xs">
-            <ShieldCheck className="w-5 h-5 text-[#1B7A42] shrink-0" />
-            <p className="text-xs sm:text-sm font-bold text-[#071245]">
-              {DIPLOMA_INFO.accreditationNote}
-            </p>
+          {/* Accreditation Strip */}
+          <div className="pt-1 flex justify-center">
+            <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2 text-center px-4 py-2 rounded-2xl sm:rounded-full bg-[#071245]/60 backdrop-blur-md border border-white/20 shadow-sm">
+              <ShieldCheck className="w-4.5 h-4.5 text-[#4ADE80] shrink-0" />
+              <p className="text-xs font-bold text-[#FBECB0]">
+                {DIPLOMA_INFO.accreditationNote}
+              </p>
+            </div>
           </div>
         </div>
       </section>

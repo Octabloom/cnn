@@ -11,25 +11,25 @@ import { DIPLOMA_INFO } from "@/data/diplomaData";
 export function Footer() {
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
-  const isHelcPage = pathname === "/HELC" || pathname === "/helc" || pathname === "/thank-you-helc";
+  const isDiplomaPage = pathname?.startsWith("/diploma");
+  const isHelcSubPage = pathname === "/HELC" || pathname === "/helc" || pathname === "/thank-you-helc";
 
-  const navLinks = isHelcPage
+  const navLinks = isDiplomaPage
     ? [
-        { label: "Diploma Home", href: "/" },
+        { label: "HELC Home", href: "/" },
         { label: "About HELC", href: "/HELC" },
-        { label: "Courses", href: "/#courses" },
-        { label: "Practical", href: "/#practical" },
-        { label: "Why CSNN", href: "/#why-csnn" },
-        { label: "Graduates", href: "/#testimonials" },
-      ]
-    : [
         { label: "Approach", href: "#approach" },
         { label: "Courses", href: "#courses" },
         { label: "Practical", href: "#practical" },
         { label: "Careers", href: "#careers" },
-        { label: "Why CSNN", href: "#why-csnn" },
+      ]
+    : [
         { label: "About HELC", href: "/HELC" },
+        { label: "Curriculum", href: isHelcSubPage ? "/#curriculum" : "#curriculum" },
+        { label: "How It Works", href: isHelcSubPage ? "/#how-it-works" : "#how-it-works" },
+        { label: "Instructor", href: isHelcSubPage ? "/#instructor" : "#instructor" },
+        { label: "Testimonial", href: isHelcSubPage ? "/#testimonial" : "#testimonial" },
+        { label: "Diploma", href: "/diploma", noFollow: true },
       ];
 
   return (
@@ -74,13 +74,13 @@ export function Footer() {
                   TORONTO
                 </span>
                 <span className="text-[8.5px] sm:text-[9.5px] font-semibold text-[#FBECB0] leading-tight mt-0.5 block">
-                  {isHelcPage ? (
+                  {isDiplomaPage ? (
                     <>
-                      Healthy Eating &amp; Lifestyle Certificate <span className="text-white font-bold">· Live Online</span>
+                      Natural Nutrition Diploma Program <span className="text-white font-bold">· R.H.N.</span>
                     </>
                   ) : (
                     <>
-                      Natural Nutrition Diploma Program <span className="text-white font-bold">· R.H.N.</span>
+                      Healthy Eating &amp; Lifestyle Certificate <span className="text-white font-bold">· Live Online</span>
                     </>
                   )}
                 </span>
@@ -107,6 +107,7 @@ export function Footer() {
                 <Link
                   key={link.label}
                   href={link.href}
+                  rel={"noFollow" in link && link.noFollow ? "nofollow" : undefined}
                   className="text-[13px] text-white/80 hover:text-[#F6C915] font-semibold transition-colors inline-flex items-center gap-1.5 group w-fit"
                 >
                   <ArrowRight className="w-3 h-3 text-[#F6C915]/70 group-hover:translate-x-0.5 group-hover:text-[#F6C915] transition-all shrink-0" />
@@ -116,10 +117,16 @@ export function Footer() {
             </nav>
             <div className="pt-1">
               <Link
-                href={isHelcPage ? "#qualifier-card" : "#book-conversation"}
+                href={
+                  isDiplomaPage
+                    ? "#book-conversation"
+                    : isHelcSubPage
+                      ? "#qualifier-card"
+                      : "#register"
+                }
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6C915]/15 hover:bg-[#F6C915] text-[#F6C915] hover:text-[#071245] border border-[#F6C915]/40 text-xs font-black transition-all group"
               >
-                <span>{isHelcPage ? `Register for ${PROGRAM_INFO.startDate}` : "Book a Program Conversation"}</span>
+                <span>{isDiplomaPage ? "Book a Program Conversation" : `Register for ${PROGRAM_INFO.startDate}`}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
@@ -132,24 +139,24 @@ export function Footer() {
               This Program
             </span>
             <h4 className="text-base font-black text-white leading-snug">
-              {isHelcPage ? PROGRAM_INFO.programName : DIPLOMA_INFO.programName}
+              {isDiplomaPage ? DIPLOMA_INFO.programName : PROGRAM_INFO.programName}
             </h4>
             <p className="text-xs text-white/75 leading-relaxed font-normal">
-              {isHelcPage ? (
-                <>
-                  With Rasha Abu Rabi, BSc., MSc., R.H.N. · 10 live online workshops · 21 hours interactive learning · Starting{" "}
-                  <span className="text-[#F6C915] font-bold">{PROGRAM_INFO.startDate}</span>.
-                </>
-              ) : (
+              {isDiplomaPage ? (
                 <>
                   18 comprehensive courses · 250 clinical hours · Full-time &amp; part-time live online options · Leads to the{" "}
                   <span className="text-[#F6C915] font-bold">R.H.N. designation</span>.
+                </>
+              ) : (
+                <>
+                  With Rasha Abu Rabi, BSc., MSc., R.H.N. · 10 live online workshops · 21 hours interactive learning · Starting{" "}
+                  <span className="text-[#F6C915] font-bold">{PROGRAM_INFO.startDate}</span>.
                 </>
               )}
             </p>
             <div className="pt-1">
               <span className="inline-block text-[11px] font-black px-3 py-1 rounded-full bg-white/10 text-[#FBECB0] border border-[#F6C915]/30 shadow-sm">
-                {isHelcPage ? "Approved by canfitpro for 4 CECs" : "Approved by CAHN-Pro, CANNP & NANP"}
+                {isDiplomaPage ? "Approved by CAHN-Pro, CANNP & NANP" : "Approved by canfitpro for 4 CECs"}
               </span>
             </div>
           </div>

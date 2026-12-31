@@ -10,17 +10,12 @@ import { PROGRAM_INFO } from "@/data/programData";
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const isHelcPage = pathname === "/HELC" || pathname === "/helc";
+  const isDiplomaPage = pathname?.startsWith("/diploma");
+  const isHelcSubPage = pathname === "/HELC" || pathname === "/helc";
 
-  const navLinks = isHelcPage
+  const navLinks = isDiplomaPage
     ? [
-        { label: "Diploma Home", href: "/" },
-        { label: "About HELC", href: "/HELC" },
-        { label: "Courses", href: "/#courses" },
-        { label: "Why CSNN", href: "/#why-csnn" },
-        { label: "Graduates", href: "/#testimonials" },
-      ]
-    : [
+        { label: "Home", href: "/" },
         { label: "Approach", href: "#approach" },
         { label: "Courses", href: "#courses" },
         { label: "Practical", href: "#practical" },
@@ -28,6 +23,15 @@ export function Header() {
         { label: "Why CSNN", href: "#why-csnn" },
         { label: "Graduates", href: "#testimonials" },
         { label: "About HELC", href: "/HELC" },
+      ]
+    : [
+        { label: "About HELC", href: "/HELC" },
+        { label: "Curriculum", href: isHelcSubPage ? "/#curriculum" : "#curriculum" },
+        { label: "How It Works", href: isHelcSubPage ? "/#how-it-works" : "#how-it-works" },
+        { label: "Instructor", href: isHelcSubPage ? "/#instructor" : "#instructor" },
+        { label: "Testimonial", href: isHelcSubPage ? "/#testimonial" : "#testimonial" },
+        { label: "Why CSNN Toronto", href: isHelcSubPage ? "/#why-csnn" : "#why-csnn" },
+        { label: "Diploma", href: "/diploma", noFollow: true },
       ];
 
   return (
@@ -64,13 +68,13 @@ export function Header() {
               TORONTO
             </span>
             <span className="text-[8.5px] sm:text-[9.5px] lg:text-[11px] font-semibold text-slate-500 leading-tight mt-0.5 block">
-              {isHelcPage ? (
+              {isDiplomaPage ? (
                 <>
-                  Healthy Eating &amp; Lifestyle Certificate <span className="text-[#071245] font-black">· Live Online</span>
+                  Natural Nutrition Diploma Program <span className="text-[#071245] font-black">· R.H.N.</span>
                 </>
               ) : (
                 <>
-                  Natural Nutrition Diploma Program <span className="text-[#071245] font-black">· R.H.N.</span>
+                  Healthy Eating &amp; Lifestyle Certificate <span className="text-[#071245] font-black">· Live Online</span>
                 </>
               )}
             </span>
@@ -80,11 +84,14 @@ export function Header() {
         {/* Desktop Navigation Links */}
         <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-0.5 text-xs font-black text-[#071245]">
           {navLinks.map((link) => {
-            const isActive = link.href === "/HELC" && isHelcPage;
+            const isActive =
+              (link.href === "/HELC" && isHelcSubPage) ||
+              (link.href === "/diploma" && isDiplomaPage);
             return (
               <Link
                 key={link.label}
                 href={link.href}
+                rel={"noFollow" in link && link.noFollow ? "nofollow" : undefined}
                 className={`px-2.5 py-1 rounded-lg transition-all relative group ${
                   isActive
                     ? "bg-[#FEF9C3] text-[#854D0E] font-black shadow-2xs"
@@ -116,10 +123,16 @@ export function Header() {
           </a>
 
           <a
-            href={isHelcPage ? "#qualifier-card" : "#book-conversation"}
+            href={
+              isDiplomaPage
+                ? "#book-conversation"
+                : isHelcSubPage
+                  ? "#qualifier-card"
+                  : "#register"
+            }
             className="btn-skeuo-primary animate-shimmer inline-flex items-center justify-center gap-1.5 h-9 px-4 sm:px-5 rounded-full text-xs font-black tracking-wide shadow-sm whitespace-nowrap"
           >
-            <span>{isHelcPage ? "Register now" : "Book a Conversation"}</span>
+            <span>{isDiplomaPage ? "Book a Conversation" : "Register now"}</span>
             <ArrowRight className="w-3 h-3 text-[#F6C915]" />
           </a>
         </div>
@@ -144,9 +157,11 @@ export function Header() {
               <Link
                 key={link.label}
                 href={link.href}
+                rel={"noFollow" in link && link.noFollow ? "nofollow" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`p-2 rounded-lg border transition-all flex items-center justify-between ${
-                  link.href === "/HELC" && isHelcPage
+                  (link.href === "/HELC" && isHelcSubPage) ||
+                  (link.href === "/diploma" && isDiplomaPage)
                     ? "bg-[#FEF9C3] border-[#F6C915] text-[#854D0E] font-black"
                     : "hover:bg-slate-100 border-transparent hover:border-slate-200"
                 }`}
@@ -164,11 +179,17 @@ export function Header() {
                 <span>Call {PROGRAM_INFO.phone}</span>
               </a>
               <a
-                href={isHelcPage ? "#qualifier-card" : "#book-conversation"}
+                href={
+                  isDiplomaPage
+                    ? "#book-conversation"
+                    : isHelcSubPage
+                      ? "#qualifier-card"
+                      : "#register"
+                }
                 onClick={() => setMobileMenuOpen(false)}
                 className="btn-skeuo-gold w-full text-center py-2.5 rounded-full text-xs font-black"
               >
-                {isHelcPage ? "Register for 21 Jan 2028" : "Book a Program Conversation"}
+                {isDiplomaPage ? "Book a Program Conversation" : "Register for 21 Jan 2028"}
               </a>
             </div>
           </nav>

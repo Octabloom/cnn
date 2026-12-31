@@ -8,7 +8,7 @@ import { DIPLOMA_INFO } from "@/data/diplomaData";
 
 export function AnnouncementBar() {
   const pathname = usePathname();
-  const isHelcPage = pathname === "/HELC" || pathname === "/helc" || pathname === "/thank-you-helc";
+  const isDiplomaPage = pathname?.startsWith("/diploma");
 
   return (
     <aside
@@ -23,23 +23,7 @@ export function AnnouncementBar() {
             LIVE ONLINE
           </span>
 
-          {isHelcPage ? (
-            <>
-              <span className="inline-flex items-center gap-1 text-[#FBECB0] font-black">
-                <Calendar className="w-2.5 h-2.5 text-[#F6C915]" />
-                <span>Starts {PROGRAM_INFO.startDate}</span>
-              </span>
-              <span className="hidden sm:inline text-white/30">•</span>
-              <span className="hidden sm:inline-flex items-center gap-1 text-white/90 font-medium">
-                <Clock className="w-2.5 h-2.5 text-[#F6C915]" />
-                <span>{PROGRAM_INFO.scheduleTime}</span>
-              </span>
-              <span className="hidden md:inline-flex items-center gap-1 px-1.5 py-0.2 rounded-md bg-white/10 text-[#F6C915] text-[9px] font-black border border-white/15">
-                <Sparkles className="w-2 h-2" />
-                4 canfitpro CECs
-              </span>
-            </>
-          ) : (
+          {isDiplomaPage ? (
             <>
               <span className="inline-flex items-center gap-1 text-[#FBECB0] font-black">
                 <BookOpen className="w-2.5 h-2.5 text-[#F6C915]" />
@@ -53,6 +37,22 @@ export function AnnouncementBar() {
               <span className="hidden md:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-white/10 text-[#F6C915] text-[9px] font-black border border-white/15">
                 <Sparkles className="w-2 h-2" />
                 Teaching Since {DIPLOMA_INFO.teachingSince}
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="inline-flex items-center gap-1 text-[#FBECB0] font-black">
+                <Calendar className="w-2.5 h-2.5 text-[#F6C915]" />
+                <span>Starts {PROGRAM_INFO.startDate}</span>
+              </span>
+              <span className="hidden sm:inline text-white/30">•</span>
+              <span className="hidden sm:inline-flex items-center gap-1 text-white/90 font-medium">
+                <Clock className="w-2.5 h-2.5 text-[#F6C915]" />
+                <span>{PROGRAM_INFO.scheduleTime}</span>
+              </span>
+              <span className="hidden md:inline-flex items-center gap-1 px-1.5 py-0.2 rounded-md bg-white/10 text-[#F6C915] text-[9px] font-black border border-white/15">
+                <Sparkles className="w-2 h-2" />
+                4 canfitpro CECs
               </span>
             </>
           )}
