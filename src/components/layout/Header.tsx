@@ -12,14 +12,23 @@ export function Header() {
   const pathname = usePathname();
   const isHelcPage = pathname === "/HELC" || pathname === "/helc";
 
-  const navLinks = [
-    { label: "About HELC", href: "/HELC" },
-    { label: "Curriculum", href: isHelcPage ? "/#curriculum" : "#curriculum" },
-    { label: "How It Works", href: isHelcPage ? "/#how-it-works" : "#how-it-works" },
-    { label: "Instructor", href: isHelcPage ? "/#instructor" : "#instructor" },
-    { label: "Testimonial", href: isHelcPage ? "/#testimonial" : "#testimonial" },
-    { label: "Why CSNN Toronto", href: isHelcPage ? "/#why-csnn" : "#why-csnn" },
-  ];
+  const navLinks = isHelcPage
+    ? [
+        { label: "Diploma Home", href: "/" },
+        { label: "About HELC", href: "/HELC" },
+        { label: "Courses", href: "/#courses" },
+        { label: "Why CSNN", href: "/#why-csnn" },
+        { label: "Graduates", href: "/#testimonials" },
+      ]
+    : [
+        { label: "Approach", href: "#approach" },
+        { label: "Courses", href: "#courses" },
+        { label: "Practical", href: "#practical" },
+        { label: "Careers", href: "#careers" },
+        { label: "Why CSNN", href: "#why-csnn" },
+        { label: "Graduates", href: "#testimonials" },
+        { label: "About HELC", href: "/HELC" },
+      ];
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-2xl border-b border-slate-200/80 shadow-xs transition-all">
@@ -55,7 +64,15 @@ export function Header() {
               TORONTO
             </span>
             <span className="text-[8.5px] sm:text-[9.5px] lg:text-[11px] font-semibold text-slate-500 leading-tight mt-0.5 block">
-              Healthy Eating &amp; Lifestyle Certificate <span className="text-[#071245] font-black">· Live Online</span>
+              {isHelcPage ? (
+                <>
+                  Healthy Eating &amp; Lifestyle Certificate <span className="text-[#071245] font-black">· Live Online</span>
+                </>
+              ) : (
+                <>
+                  Natural Nutrition Diploma Program <span className="text-[#071245] font-black">· R.H.N.</span>
+                </>
+              )}
             </span>
           </div>
         </Link>
@@ -99,10 +116,10 @@ export function Header() {
           </a>
 
           <a
-            href={isHelcPage ? "#qualifier-card" : "#register"}
-            className="btn-skeuo-primary animate-shimmer inline-flex items-center justify-center gap-1.5 h-9 px-4 sm:px-5 rounded-full text-xs font-black tracking-wide shadow-sm"
+            href={isHelcPage ? "#qualifier-card" : "#book-conversation"}
+            className="btn-skeuo-primary animate-shimmer inline-flex items-center justify-center gap-1.5 h-9 px-4 sm:px-5 rounded-full text-xs font-black tracking-wide shadow-sm whitespace-nowrap"
           >
-            <span>Register now</span>
+            <span>{isHelcPage ? "Register now" : "Book a Conversation"}</span>
             <ArrowRight className="w-3 h-3 text-[#F6C915]" />
           </a>
         </div>
@@ -147,11 +164,11 @@ export function Header() {
                 <span>Call {PROGRAM_INFO.phone}</span>
               </a>
               <a
-                href={isHelcPage ? "#qualifier-card" : "#register"}
+                href={isHelcPage ? "#qualifier-card" : "#book-conversation"}
                 onClick={() => setMobileMenuOpen(false)}
                 className="btn-skeuo-gold w-full text-center py-2.5 rounded-full text-xs font-black"
               >
-                Register for 21 Jan 2028
+                {isHelcPage ? "Register for 21 Jan 2028" : "Book a Program Conversation"}
               </a>
             </div>
           </nav>

@@ -1,31 +1,31 @@
 import React from "react";
-import { ShieldCheck, Award, Video, Clock, GraduationCap, Calendar } from "lucide-react";
+import { ShieldCheck, Award, BookOpen, Clock, GraduationCap, HeartPulse } from "lucide-react";
 
 export function TrustMarquee() {
   const shortTrustItems = [
     {
-      icon: ShieldCheck,
-      text: "CSNN Toronto · Founded 1994",
+      icon: BookOpen,
+      text: "18 Comprehensive Courses",
     },
     {
-      icon: Award,
-      text: "4 canfitpro CECs Approved",
-    },
-    {
-      icon: Video,
-      text: "10 Live Online Workshops",
+      icon: HeartPulse,
+      text: "250 Clinical Hours",
     },
     {
       icon: Clock,
-      text: "21 Hours Interactive Learning",
+      text: "Full-Time & Part-Time (EST)",
+    },
+    {
+      icon: ShieldCheck,
+      text: "Teaching Since 1994",
     },
     {
       icon: GraduationCap,
-      text: "Lead Instructor Rasha Abu Rabi, MSc., R.H.N.",
+      text: "Registered Holistic Nutritionist (R.H.N.)",
     },
     {
-      icon: Calendar,
-      text: "Intake Starts 21 Jan 2028",
+      icon: Award,
+      text: "Approved by CAHN-Pro, CANNP & NANP",
     },
   ];
 

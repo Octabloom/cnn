@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowRight, Calendar, Phone, Sparkles, X } from "lucide-react";
-import { PROGRAM_INFO } from "@/data/programData";
+import { ArrowRight, BookOpen, Phone, Sparkles, X } from "lucide-react";
+import { DIPLOMA_INFO } from "@/data/diplomaData";
 
 export function StickyRegistrationBar() {
   const [isVisible, setIsVisible] = useState(false);
@@ -62,54 +62,54 @@ export function StickyRegistrationBar() {
           <X className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3] text-[#F6C915] group-hover/close:rotate-90 transition-transform duration-250" />
         </button>
 
-        {/* Left Section: Live Intake Badge & Program Title */}
+        {/* Left Section: Diploma Badge & Program Title */}
         <div className="flex items-center gap-2 sm:gap-3 text-white text-xs sm:text-sm overflow-hidden">
-          {/* Animated Starts 21 Jan 2028 Radar Badge */}
+          {/* Animated 18 Courses Radar Badge */}
           <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-gradient-to-b from-[#1C3A9E] to-[#0A1856] text-[#F6C915] font-black text-xs border border-[#F6C915]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_8px_rgba(0,0,0,0.3)] whitespace-nowrap shrink-0">
             <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F6C915] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-[#FFE676] shadow-[0_0_8px_#F6C915]" />
             </span>
-            <Calendar className="w-3.5 h-3.5 text-[#F6C915]" />
-            <span className="tracking-tight font-black">Starts 21 Jan 2028</span>
+            <BookOpen className="w-3.5 h-3.5 text-[#F6C915]" />
+            <span className="tracking-tight font-black">18 Courses · 250 Clinical Hrs</span>
           </div>
 
           <span className="hidden md:inline text-white/30 font-bold">•</span>
 
-          {/* Program Title with Gold Highlight */}
+          {/* Program Title */}
           <div className="hidden md:flex items-center gap-1.5 truncate">
             <span className="font-black text-white/95 tracking-tight text-xs sm:text-sm">
-              Healthy Eating &amp; Lifestyle Certificate
+              Natural Nutrition Diploma Program
             </span>
           </div>
 
-          {/* 4 CECs Embossed Shiny Gold Badge */}
+          {/* R.H.N. Designation Badge */}
           <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#F6C915]/25 to-[#F6C915]/15 text-[#FFE875] text-[11px] font-black border border-[#F6C915]/50 whitespace-nowrap shadow-inner">
             <Sparkles className="w-3 h-3 text-[#F6C915] animate-pulse" />
-            <span>4 CECs</span>
+            <span>R.H.N. Designation</span>
           </span>
         </div>
 
         {/* Right Section: Interactive Phone Link & 3D Gold CTA Button */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto pr-1 sm:pr-2">
-          {/* Phone Dial with Ringing Animation on Hover */}
+          {/* Phone Dial */}
           <a
-            href={`tel:${PROGRAM_INFO.phoneRaw}`}
-            aria-label={`Call CSNN Toronto at ${PROGRAM_INFO.phone}`}
+            href={`tel:${DIPLOMA_INFO.phoneRaw}`}
+            aria-label={`Call CSNN Toronto at ${DIPLOMA_INFO.phone}`}
             className="hidden xs:flex items-center gap-1.5 sm:gap-2 text-xs font-black text-white/90 hover:text-[#F6C915] transition-all px-2.5 sm:px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 hover:border-[#F6C915]/70 whitespace-nowrap shadow-xs group/phone"
           >
             <div className="w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full bg-gradient-to-b from-[#1C3A9E] to-[#0A1856] flex items-center justify-center border border-[#F6C915]/50 group-hover/phone:rotate-12 group-hover/phone:scale-110 transition-transform">
               <Phone className="w-3 h-3 text-[#F6C915]" />
             </div>
-            <span className="hidden sm:inline font-bold tracking-tight">{PROGRAM_INFO.phone}</span>
+            <span className="hidden sm:inline font-bold tracking-tight">{DIPLOMA_INFO.phone}</span>
           </a>
 
-          {/* High-Impact 3D Tactile Animated Gold Reserve Button */}
+          {/* High-Impact 3D Tactile Animated Gold CTA Button */}
           <a
-            href="#register"
+            href="#book-conversation"
             className="btn-skeuo-gold animate-shimmer inline-flex items-center gap-1.5 sm:gap-2 h-9 sm:h-10 min-h-[36px] sm:min-h-[40px] px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide shadow-[0_6px_25px_rgba(246,201,21,0.6),inset_0_1px_0_#FFF,inset_0_-2px_0_rgba(168,120,15,0.7)] whitespace-nowrap hover:scale-105 active:scale-95 transition-all group/btn"
           >
-            <span>Reserve your seat</span>
+            <span>Book Conversation</span>
             <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3] group-hover/btn:translate-x-1 transition-transform" />
           </a>
         </div>

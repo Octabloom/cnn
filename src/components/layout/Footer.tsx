@@ -6,20 +6,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, Shield, X, MapPin, Sparkles, ArrowRight } from "lucide-react";
 import { PROGRAM_INFO } from "@/data/programData";
+import { DIPLOMA_INFO } from "@/data/diplomaData";
 
 export function Footer() {
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const pathname = usePathname();
   const isHomePage = pathname === "/";
+  const isHelcPage = pathname === "/HELC" || pathname === "/helc" || pathname === "/thank-you-helc";
 
-  const navLinks = [
-    { label: "About HELC", href: "/HELC" },
-    { label: "Curriculum", href: isHomePage ? "#curriculum" : "/#curriculum" },
-    { label: "How It Works", href: isHomePage ? "#how-it-works" : "/#how-it-works" },
-    { label: "Instructor", href: isHomePage ? "#instructor" : "/#instructor" },
-    { label: "Testimonial", href: isHomePage ? "#testimonial" : "/#testimonial" },
-    { label: "Why CSNN Toronto", href: isHomePage ? "#why-csnn" : "/#why-csnn" },
-  ];
+  const navLinks = isHelcPage
+    ? [
+        { label: "Diploma Home", href: "/" },
+        { label: "About HELC", href: "/HELC" },
+        { label: "Courses", href: "/#courses" },
+        { label: "Practical", href: "/#practical" },
+        { label: "Why CSNN", href: "/#why-csnn" },
+        { label: "Graduates", href: "/#testimonials" },
+      ]
+    : [
+        { label: "Approach", href: "#approach" },
+        { label: "Courses", href: "#courses" },
+        { label: "Practical", href: "#practical" },
+        { label: "Careers", href: "#careers" },
+        { label: "Why CSNN", href: "#why-csnn" },
+        { label: "About HELC", href: "/HELC" },
+      ];
 
   return (
     <footer className="bg-gradient-to-b from-[#071245] to-[#03091F] text-white pt-12 sm:pt-14 pb-24 lg:pb-12 border-t border-[#F6C915]/25 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.12)] relative z-20 overflow-hidden">
@@ -63,18 +74,26 @@ export function Footer() {
                   TORONTO
                 </span>
                 <span className="text-[8.5px] sm:text-[9.5px] font-semibold text-[#FBECB0] leading-tight mt-0.5 block">
-                  Healthy Eating &amp; Lifestyle Certificate <span className="text-white font-bold">· Live Online</span>
+                  {isHelcPage ? (
+                    <>
+                      Healthy Eating &amp; Lifestyle Certificate <span className="text-white font-bold">· Live Online</span>
+                    </>
+                  ) : (
+                    <>
+                      Natural Nutrition Diploma Program <span className="text-white font-bold">· R.H.N.</span>
+                    </>
+                  )}
                 </span>
               </div>
             </Link>
 
             <p className="text-sm text-white/70 leading-relaxed max-w-sm font-normal">
-              Canadian School of Natural Nutrition (CSNN) Toronto — teaching the Medicine of the Future™ since 1994. Delivering accredited natural nutrition and holistic healthy lifestyle certification.
+              Canadian School of Natural Nutrition (CSNN) Toronto — teaching since 1994. Registered as a private career college under the Ontario Career Colleges Act, 2005.
             </p>
 
-            <div className="flex items-center gap-2.5 text-xs text-[#FBECB0] font-semibold pt-1">
-              <MapPin className="w-4 h-4 text-[#F6C915] shrink-0" />
-              <span>Toronto, Ontario, Canada · Serving Students Worldwide</span>
+            <div className="flex items-start gap-2.5 text-xs text-[#FBECB0] font-semibold pt-1">
+              <MapPin className="w-4 h-4 text-[#F6C915] shrink-0 mt-0.5" />
+              <span>{DIPLOMA_INFO.address}</span>
             </div>
           </div>
 
@@ -97,10 +116,10 @@ export function Footer() {
             </nav>
             <div className="pt-1">
               <Link
-                href={isHomePage ? "#register" : "/#register"}
+                href={isHelcPage ? "#qualifier-card" : "#book-conversation"}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6C915]/15 hover:bg-[#F6C915] text-[#F6C915] hover:text-[#071245] border border-[#F6C915]/40 text-xs font-black transition-all group"
               >
-                <span>Register for {PROGRAM_INFO.startDate}</span>
+                <span>{isHelcPage ? `Register for ${PROGRAM_INFO.startDate}` : "Book a Program Conversation"}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
@@ -113,15 +132,24 @@ export function Footer() {
               This Program
             </span>
             <h4 className="text-base font-black text-white leading-snug">
-              {PROGRAM_INFO.programName}
+              {isHelcPage ? PROGRAM_INFO.programName : DIPLOMA_INFO.programName}
             </h4>
             <p className="text-xs text-white/75 leading-relaxed font-normal">
-              With Rasha Abu Rabi, BSc., MSc., R.H.N. · 10 live online workshops · 21 hours interactive learning · Starting{" "}
-              <span className="text-[#F6C915] font-bold">{PROGRAM_INFO.startDate}</span>.
+              {isHelcPage ? (
+                <>
+                  With Rasha Abu Rabi, BSc., MSc., R.H.N. · 10 live online workshops · 21 hours interactive learning · Starting{" "}
+                  <span className="text-[#F6C915] font-bold">{PROGRAM_INFO.startDate}</span>.
+                </>
+              ) : (
+                <>
+                  18 comprehensive courses · 250 clinical hours · Full-time &amp; part-time live online options · Leads to the{" "}
+                  <span className="text-[#F6C915] font-bold">R.H.N. designation</span>.
+                </>
+              )}
             </p>
             <div className="pt-1">
               <span className="inline-block text-[11px] font-black px-3 py-1 rounded-full bg-white/10 text-[#FBECB0] border border-[#F6C915]/30 shadow-sm">
-                Approved by canfitpro for 4 CECs
+                {isHelcPage ? "Approved by canfitpro for 4 CECs" : "Approved by CAHN-Pro, CANNP & NANP"}
               </span>
             </div>
           </div>
